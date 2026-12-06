@@ -25,33 +25,29 @@ class Solution {
         // }
 
         // return st.isEmpty();
+ Deque<Character> st = new ArrayDeque<>();
 
-        int n = s.length();
-        Stack<Character> st = new Stack<>();
+    for (int i = 0; i < s.length(); i++) {
 
+        char ch = s.charAt(i);
 
-        for(int i = 0 ; i < n; i++){
-            char ch = s.charAt(i);
+        if (ch == '(' || ch == '{' || ch == '[') {
+            st.push(ch);
+        } else {
 
-            if(ch == '(' || ch == '{' || ch == '['){
-                st.push(ch);
-            } 
-             else{  
-                
-                if(st.isEmpty()) return false;
+            if (st.isEmpty()) return false;
 
-                else if(ch == ')' && st.peek() == '(' || ch == '}' && st.peek() == '{' || ch == ']' && st.peek() == '['){  
+            char top = st.pop();
 
-                    st.pop();
-                } 
-                else{
-                    return false;
-                }
-
-             }
-
+            if (ch == ')' && top != '(' ||
+                ch == '}' && top != '{' ||
+                ch == ']' && top != '[') {
+                return false;
+            }
         }
-        return st.isEmpty();
+    }
+
+    return st.isEmpty();
         
     }
 }
