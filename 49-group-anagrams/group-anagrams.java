@@ -1,34 +1,6 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
 
-        // HashMap<String, List<String>> map = new HashMap<>();
-
-        // for (String s : strs) {
-
-        //     char[] arr = s.toCharArray();
-        //     Arrays.sort(arr);
-        //     String key = new String(arr);
-
-        //     map.putIfAbsent(key, new ArrayList<>());
-        //     map.get(key).add(s);
-        // }
-
-        // return new ArrayList<>(map.values());
-
-        // HashMap<String, List<String>> map = new HashMap<>();
-
-        // for(String s : strs){
-
-        //     char[] arr = s.toCharArray();
-        //     Arrays.sort(arr);
-
-        //     String key = new String(arr);
-
-        //     map.putIfAbsent(key, new ArrayList<>());
-        //     map.get(key).add(s);
-        // }
-
-        // return new ArrayList<>(map.values());
 
         HashMap<String, ArrayList<String>> map = new HashMap<>();
 
@@ -43,7 +15,14 @@ class Solution {
             map.get(key).add(w);
         }
 
-        return new ArrayList<>(map.values());
+        List<List<String>> outerList = new ArrayList<>();
+
+        for(ArrayList<String> arr: map.values())
+        {
+            outerList.add(arr);
+        }
+
+        return outerList;
 
 
     }
