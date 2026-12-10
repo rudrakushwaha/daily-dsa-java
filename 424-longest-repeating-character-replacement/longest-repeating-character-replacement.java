@@ -16,9 +16,9 @@ class Solution {
                 l++;
             }
 
-            if ( (r - l + 1) - maxf <= k){
+            
                 maxLen = Math.max(maxLen, r - l + 1);
-            }
+            
             r++;
         }
         return maxLen;
