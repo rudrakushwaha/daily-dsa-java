@@ -9,11 +9,15 @@ class Solution {
             map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
         }
 
-        for(Map.Entry<Integer, Integer> entry : map.entrySet()){
+        // for(Map.Entry<Integer, Integer> entry : map.entrySet()){
+        //     Integer value = entry.getValue();
+        //     if(value == 1){
+        //         return entry.getKey();
+        //     }
+        // }
+        for(Map.Entry<Integer, Integer> entry: map.entrySet()){
             Integer value = entry.getValue();
-            if(value == 1){
-                return entry.getKey();
-            }
+            if(value == 1) return entry.getKey();
         }
         return -1;
         //===============APPROACH 2 brute force===============
