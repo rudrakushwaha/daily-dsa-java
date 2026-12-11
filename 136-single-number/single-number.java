@@ -2,12 +2,12 @@ class Solution {
     public int singleNumber(int[] nums) {
 
         ///===========APPROACH 3 (BETTER APPROACH- using hashmap)==============
-        HashMap<Integer, Integer> map = new HashMap<>();
+        // HashMap<Integer, Integer> map = new HashMap<>();
 
-        for(int i = 0 ; i < nums.length ; i++){
+        // for(int i = 0 ; i < nums.length ; i++){
 
-            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
-        }
+        //     map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
+        // }
 
         // for(Map.Entry<Integer, Integer> entry : map.entrySet()){
         //     Integer value = entry.getValue();
@@ -15,11 +15,7 @@ class Solution {
         //         return entry.getKey();
         //     }
         // }
-        for(Map.Entry<Integer, Integer> entry: map.entrySet()){
-            Integer value = entry.getValue();
-            if(value == 1) return entry.getKey();
-        }
-        return -1;
+       
         //===============APPROACH 2 brute force===============
         // int count = 0;
         // for(int i  = 0 ; i < nums.length ; i++){
@@ -41,5 +37,11 @@ class Solution {
         // }
 
         // return xor;
+
+        int xor = 0;
+        for(int num: nums){
+            xor = xor ^ num;
+        }
+        return xor;
     }
 }
