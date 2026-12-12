@@ -2,18 +2,14 @@ class Solution {
 
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
 
-         int m = image.length;
+      int m = image.length;
         int n = image[0].length;
         boolean[][] visited = new boolean[m][n];
         int count = 0;
 
-        
-
-        for(int i = 0 ; i < m; i++){
-            for(int j =0 ; j < n ; j++){
+   
                  bfs(image, sr, sc, visited, m , n, color );
-            }
-        }
+         
         
 
         return image;
@@ -33,9 +29,7 @@ class Solution {
 
         while(!q.isEmpty()){
 
-            int size = q.size();
-
-            for(int it = 0 ; it < size ; it++){
+           
 
                 int[] cell = q.poll();
                 int r = cell[0];
@@ -52,7 +46,7 @@ class Solution {
                         q.offer(new int[]{nr,nc});
                     }
                 }
-            }
+            
         }
 
     }
