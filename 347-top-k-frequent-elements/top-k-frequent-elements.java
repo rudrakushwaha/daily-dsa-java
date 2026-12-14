@@ -35,27 +35,44 @@ class Solution {
             map.put(num, map.getOrDefault(num, 0) + 1);
         }
 
-        PriorityQueue<Map.Entry<Integer, Integer>> pq = new PriorityQueue<>((a,b) -> Integer.compare(a.getValue(), b.getValue()));
+        // PriorityQueue<Map.Entry<Integer, Integer>> pq = new PriorityQueue<>((a,b) -> Integer.compare(a.getValue(), b.getValue()));
+        PriorityQueue<Integer> pq = new PriorityQueue<>(
+    (a, b) -> Integer.compare(map.get(a), map.get(b))
+);
 
-        for(Map.Entry<Integer, Integer> entry: map.entrySet()){
+        // for(Map.Entry<Integer, Integer> entry: map.entrySet()){
 
-            pq.offer(entry);
+        //     pq.offer(entry);
 
-            if(pq.size() > k){
-                pq.poll();
-            }
-        }
+        //     if(pq.size() > k){
+        //         pq.poll();
+        //     }
+        // }
+
+        for (int num : map.keySet()) {
+    pq.offer(num);
+
+    if (pq.size() > k) {
+        pq.poll();
+    }
+}
+
+        // int[] result = new int[k];
+        // int counter = 0; 
+
+        // for(Map.Entry<Integer, Integer> entry : pq){
+
+        //     result[counter++] = entry.getKey();
+        // }
+
+        // return result;
 
         int[] result = new int[k];
-        int counter = 0; 
 
-        for(Map.Entry<Integer, Integer> entry : pq){
-
-            result[counter++] = entry.getKey();
-        }
-
-        return result;
-
+for (int i = 0; i < k; i++) {
+    result[i] = pq.poll();
+}
+return result;
 
 //         - Time: \(O(n + u\log k)\)
 // - Auxiliary space: \(O(u+k)=O(u)\)
