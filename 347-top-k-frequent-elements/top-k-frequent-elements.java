@@ -8,6 +8,8 @@ class Solution {
         //     map.put(num, map.getOrDefault(num, 0) + 1);
         // }
 
+      
+
         // PriorityQueue<Map.Entry<Integer, Integer>> pq = new PriorityQueue<>((a,b) -> Integer.compare(a.getValue(), b.getValue()));
 
         // for(Map.Entry<Integer, Integer> entry: map.entrySet()){
@@ -29,11 +31,11 @@ class Solution {
 
         HashMap<Integer, Integer> map = new HashMap<>();
 
-        for(int num: nums){
-            map.put(num , map.getOrDefault(num,0) + 1);
+        for(int num : nums){
+            map.put(num, map.getOrDefault(num, 0) + 1);
         }
 
-        PriorityQueue<Map.Entry<Integer, Integer>> pq = new PriorityQueue<>((a,b)-> Integer.compare(a.getValue(), b.getValue()) );
+        PriorityQueue<Map.Entry<Integer, Integer>> pq = new PriorityQueue<>((a,b) -> Integer.compare(a.getValue(), b.getValue()));
 
         for(Map.Entry<Integer, Integer> entry: map.entrySet()){
 
@@ -42,15 +44,24 @@ class Solution {
             if(pq.size() > k){
                 pq.poll();
             }
-
         }
 
         int[] result = new int[k];
-        for(int i = 0 ; i < k; i++ ){
-            result[i] = pq.poll().getKey();
+        int counter = 0; 
+
+        for(Map.Entry<Integer, Integer> entry : pq){
+
+            result[counter++] = entry.getKey();
         }
 
         return result;
+
+
+//         - Time: \(O(n + u\log k)\)
+// - Auxiliary space: \(O(u+k)=O(u)\)
+// Since \(u \leq n\), the commonly stated worst-case complexities are \(O(n\log k)\) time and \(O(n)\) space (for \(k \geq 2\)).
+
+        
         //=================BRUTE FORCE APPROACH===
         // HashMap<Integer, Integer> map = new HashMap<>();
         // int[] result = new int[k];
