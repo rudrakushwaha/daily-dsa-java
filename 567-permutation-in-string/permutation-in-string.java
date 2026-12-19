@@ -15,28 +15,51 @@ class Solution {
             s1Count[ch - 'a']++;
         }
 
-        //checking first window
-        for(int i = 0 ; i < windowSize; i++){
-            windowCount[s2.charAt(i) - 'a']++;
-        }
-        if(match(s1Count, windowCount)) return true;
+        // //checking first window
+        // for(int i = 0 ; i < windowSize; i++){
+        //     windowCount[s2.charAt(i) - 'a']++;
+        // }
+        // if(match(s1Count, windowCount)) return true;
 
-        //otherwise keep sliding window
-        for(int right = windowSize; right < len2; right++){
+        // //otherwise keep sliding window
+        // for(int right = windowSize; right < len2; right++){
 
-            //including next character
+        //     //including next character
+        //     windowCount[s2.charAt(right) - 'a']++;
+
+        //     //excluding previous character outside window
+        //     int left = right - windowSize;
+        //     windowCount[s2.charAt(left) - 'a']--;
+
+        //     if(match(s1Count, windowCount)) return true;
+        // }
+
+        // return false;
+
+
+        //checking only in one loop
+        for(int right = 0 ;  right < len2; right++){
+
+            //include the character
             windowCount[s2.charAt(right) - 'a']++;
 
-            //excluding previous character outside window
-            int left = right - windowSize;
-            windowCount[s2.charAt(left) - 'a']--;
+            //exlude the left character if window exceeds
+            if(right >= windowSize){
+                int left = right - windowSize;
+                windowCount[s2.charAt(left) - 'a']--;
+            }
 
-            if(match(s1Count, windowCount)) return true;
+            //if window is in required size
+            if(right >= windowSize - 1){
+                if (match(s1Count, windowCount)) {
+                return true;
+                }
+            }
+
         }
 
-
-
         return false;
+
 
 
     }
